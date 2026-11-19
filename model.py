@@ -194,8 +194,13 @@ def encode_board(board, current_player):
     channels = np.array([player_channel, opponent_channel], dtype = np.float32)
     return channels
 
-# Step 16 - board_to_torch_tensor (not yet solved)
-# TODO: implement
+# Step 16 - board_to_torch_tensor
+import torch
+def board_to_torch_tensor(board, current_player):
+    # TODO: encode the board and return it as a float32 torch tensor of shape (1, 2, 6, 7).
+    encoded_board = encode_board(board, current_player)
+    torch_board = torch.tensor(encoded_board, dtype = torch.float32)
+    return torch_board.unsqueeze(0)
 
 # Step 17 - init_conv_backbone (not yet solved)
 # TODO: implement
