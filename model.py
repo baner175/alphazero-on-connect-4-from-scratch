@@ -305,8 +305,16 @@ def masked_log_softmax(logits, mask):
     new_logits = masked_policy_logits(logits, mask)
     return torch.log_softmax(new_logits, axis = -1)
 
-# Step 25 - sample_action_from_policy (not yet solved)
-# TODO: implement
+# Step 25 - sample_action_from_policy
+import torch
+
+def sample_action_from_policy(logits, mask, temperature=1.0):
+    """Sample a legal column from a tempered masked categorical policy."""
+    # TODO: scale logits by temperature, mask illegal columns, sample one index
+    scaled_logits = logits/temperature
+    log_softmax_logits = masked_log_softmax(scaled_logits, mask)
+    probs = torch.exp(log_softmax_logits)
+    return torch.multinomial(probs, num_samples = 1).item()
 
 # Step 26 - greedy_action_from_policy (not yet solved)
 # TODO: implement
